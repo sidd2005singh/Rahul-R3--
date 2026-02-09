@@ -1,0 +1,14 @@
+<?php
+/*   __________________________________________________
+    |  Obfuscated by YAK Pro - Php Obfuscator  2.0.1   |
+    |              on 2022-01-03 18:52:08              |
+    |    GitHub: https://github.com/pk-fr/yakpro-po    |
+    |__________________________________________________|
+*/
+/*
+* Copyright (C) Incevio Systems, Inc - All Rights Reserved
+* Unauthorized copying of this file, via any medium is strictly prohibited
+* Proprietary and confidential
+* Written by Munna Khan <help.zcart@gmail.com>, September 2018
+*/
+ namespace App\Http\Controllers\Installer\Helpers; use Exception; use Illuminate\Database\SQLiteConnection; use Illuminate\Support\Facades\Artisan; use Illuminate\Support\Facades\Config; use Illuminate\Support\Facades\DB; use Symfony\Component\Console\Output\BufferedOutput; class DatabaseManager { public function migrateAndSeed() { $outputLog = new BufferedOutput(); $this->sqlite($outputLog); return $this->migrate($outputLog); } private function migrate($outputLog) { try { Artisan::call("\x6d\x69\x67\162\141\x74\x65", ["\55\55\x66\x6f\x72\143\145" => true], $outputLog); } catch (Exception $e) { return $this->response($e->getMessage(), "\145\x72\x72\157\x72", $outputLog); } return $this->seed($outputLog); } private function seed($outputLog) { try { Artisan::call("\x64\x62\72\163\145\145\144", ["\55\x2d\x66\x6f\x72\143\x65" => true], $outputLog); } catch (Exception $e) { return $this->response($e->getMessage(), "\x65\x72\x72\157\162", $outputLog); } return $this->response(trans("\151\156\163\164\141\x6c\x6c\x65\162\137\x6d\145\x73\163\x61\x67\145\x73\x2e\146\151\156\141\x6c\56\x66\x69\x6e\x69\x73\150\x65\x64"), "\163\165\143\143\x65\163\163", $outputLog); } public function seedDemoData() { ini_set("\x6d\x61\170\137\145\170\145\x63\165\164\x69\x6f\x6e\137\x74\x69\x6d\145", 1200); $outputLog = new BufferedOutput(); try { Artisan::call("\x69\x6e\143\x65\166\x69\157\x3a\144\145\155\x6f"); } catch (Exception $e) { return $this->response($e->getMessage(), "\x65\x72\x72\x6f\162", $outputLog); } return $this->response(trans("\151\156\x73\x74\x61\154\154\x65\162\x5f\x6d\145\x73\x73\141\147\145\x73\56\x66\x69\x6e\141\x6c\x2e\146\151\x6e\x69\x73\x68\145\x64"), "\x73\x75\143\143\145\163\163", $outputLog); } private function response($message, $status, $outputLog) { return ["\163\x74\141\164\165\x73" => $status, "\x6d\145\x73\x73\x61\x67\x65" => $message, "\x64\x62\117\x75\x74\x70\165\164\x4c\x6f\x67" => $outputLog->fetch()]; } private function sqlite($outputLog) { if (!DB::connection() instanceof SQLiteConnection) { goto wMuEt; } $database = DB::connection()->getDatabaseName(); if (file_exists($database)) { goto kTvWR; } touch($database); DB::reconnect(Config::get("\x64\141\x74\141\142\141\x73\145\56\144\x65\146\141\165\154\164")); kTvWR: $outputLog->write("\125\x73\x69\156\147\40\123\161\x6c\x4c\x69\x74\145\x20\144\x61\164\141\142\x61\x73\145\72\x20" . $database, 1); wMuEt: } }
